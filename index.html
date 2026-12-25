@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="auth-screen" id="authScreen">
+    <section class="auth-card">
+      <div class="brand-mark">✓</div>
+      <p class="eyebrow">WELCOME TO TASKFLOW</p>
+      <h1>Get things done.</h1>
+      <p class="muted">Sign in to organize your day and keep moving forward.</p>
+      <form id="authForm">
+        <label for="userName">Your name</label>
+        <input id="userName" type="text" placeholder="Enter your name" required>
+        <label for="userEmail">Email address</label>
+        <input id="userEmail" type="email" placeholder="you@example.com" required>
+        <button class="primary full" type="submit">Continue to dashboard</button>
+      </form>
+      <p class="tiny">Demo sign-in for this browser. No password or server account is created.</p>
+    </section>
+  </main>
+
+  <div class="app hidden" id="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark small">✓</span><span>TaskFlow</span></div>
+      <p class="nav-label">WORKSPACE</p>
+      <button class="nav-item active" data-filter="all">▦ <span>All tasks</span></button>
+      <button class="nav-item" data-filter="today">◷ <span>Due today</span></button>
+      <button class="nav-item" data-filter="active">◌ <span>In progress</span></button>
+      <button class="nav-item" data-filter="completed">✓ <span>Completed</span></button>
+      <div class="sidebar-bottom">
+        <div class="user-chip"><div class="avatar" id="avatar">M</div><div><strong id="sideName">User</strong><small>Personal workspace</small></div></div>
+        <button class="logout" id="logoutBtn">↪ Sign out</button>
+      </div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <div><p class="eyebrow" id="dateLabel">YOUR WORKSPACE</p><h2 id="greeting">Good day!</h2></div>
+        <button class="primary" id="addTaskTop">＋ New task</button>
+      </header>
+
+      <section class="welcome-row">
+        <div><h1>Make today count<span>.</span></h1><p class="muted">A clear plan makes focused work easier.</p></div>
+        <div class="progress-card"><div class="progress-head"><span>Overall progress</span><strong id="progressText">0%</strong></div><div class="progress-track"><div id="progressBar"></div></div><small id="progressSub">0 of 0 tasks completed</small></div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><span class="stat-icon lavender">▦</span><p>Total tasks</p><strong id="totalCount">0</strong></article>
+        <article class="stat-card"><span class="stat-icon blue">◷</span><p>In progress</p><strong id="activeCount">0</strong></article>
+        <article class="stat-card"><span class="stat-icon green">✓</span><p>Completed</p><strong id="completedCount">0</strong></article>
+        <article class="stat-card"><span class="stat-icon orange">!</span><p>Due today</p><strong id="todayCount">0</strong></article>
+      </section>
+
+      <section class="tasks-section">
+        <div class="section-heading"><div><p class="eyebrow">YOUR LIST</p><h2 id="listTitle">All tasks</h2></div><div class="tools"><input id="searchInput" class="search" type="search" placeholder="Search tasks..."><select id="sortSelect" aria-label="Sort tasks"><option value="date">Sort: Due date</option><option value="priority">Sort: Priority</option><option value="newest">Sort: Newest</option></select></div></div>
+        <div id="taskList" class="task-list"></div>
+        <div id="emptyState" class="empty-state"><div class="empty-icon">✦</div><h3>No tasks here yet</h3><p class="muted">Add a task to get your list started.</p><button class="primary" id="emptyAdd">＋ Create your first task</button></div>
+      </section>
+    </section>
+  </div>
+
+  <dialog id="taskDialog">
+    <form id="taskForm" class="task-form">
+      <div class="dialog-head"><div><p class="eyebrow">TASK DETAILS</p><h2 id="dialogTitle">Create a task</h2></div><button type="button" class="close" id="closeDialog" aria-label="Close">×</button></div>
+      <label for="taskTitle">Task title</label><input id="taskTitle" maxlength="90" placeholder="e.g. Prepare project presentation" required>
+      <label for="taskDescription">Description</label><textarea id="taskDescription" rows="3" placeholder="Add a few details (optional)"></textarea>
+      <div class="form-row"><div><label for="taskDue">Due date</label><input id="taskDue" type="date" required></div><div><label for="taskPriority">Priority</label><select id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select></div></div>
+      <label for="taskStatus">Status</label><select id="taskStatus"><option>Pending</option><option>In Progress</option><option>Completed</option></select>
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancelDialog">Cancel</button><button class="primary" type="submit">Save task</button></div>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
